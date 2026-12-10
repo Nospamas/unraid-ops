@@ -7,7 +7,7 @@
 
 services:
   calibre:
-    image: lscr.io/linuxserver/calibre:v8.16.2-ls382@sha256:296486899c825c5106b0de5672c0b14188ae7e45003b2c33b767c6bc32090ee2
+    image: lscr.io/linuxserver/calibre:v9.20.0-ls438@sha256:c70c417326a95bd2c72454c1c50448887af416b45ecc97145a4d7731b7b22612
     restart: unless-stopped
     environment:
       PUID: ${PUID}
