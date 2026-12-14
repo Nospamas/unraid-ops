@@ -1,8 +1,9 @@
 # Ticket 46. Syncs TRaSH-guides custom formats, their scores, the quality
 # profiles carrying them, and the quality definitions into sonarr and radarr.
 #
-# The first Stack with nothing to probe: no caddy label, no hostname, no HTTP
-# listener at all. `x-watch` below is what stands in for the probe -- 46 ruled
+# The first Stack with nothing to probe: no caddy label, no hostname, no
+# published port. v9 made it a server, but its listener stays on the bridge,
+# where host-networked gatus cannot reach it. `x-watch` stands in -- 46 ruled
 # that a headless Stack argues its own case rather than inheriting a blanket
 # answer, so the key is a sentence, not a flag.
 
@@ -20,16 +21,15 @@ services:
     user: "${PUID}:${PGID}"
     environment:
       TZ: ${TZ}
-      # Cron mode: the container stays up and syncs on this schedule. It does
-      # not sync at start, so the first run is `docker exec ... recyclarr sync`.
-      CRON_SCHEDULE: "@daily"
     env_file:
       # Written by pre_deploy. Absent on a laptop, where `just lint` runs.
+      # v9 is a server that refuses to start without RECYCLARR_API_KEY; its
+      # default schedule, daily at midnight in TZ, is the old CRON_SCHEDULE.
+      # The first sync is still `docker exec ... recyclarr sync`.
       - path: secrets.env
         required: false
     volumes:
-      # /config is writable because recyclarr keeps `state/` there and it cannot
-      # be relocated -- RECYCLARR_DATA_DIR moves only `resources/` and `logs/`.
+      # /config is writable because recyclarr keeps its state there.
       - ${APPDATA}/recyclarr:/config
       # Directory, never the file -- docs/conventions.md, 'Tracked files'. Every
       # *.yml under `configs/` is loaded as if passed to --config, which is what

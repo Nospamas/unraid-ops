@@ -38,6 +38,11 @@ bootstrap *args:
 alert-test:
     bash scripts/komodo.sh alert-test
 
+# Show the last N hours of alerts on ntfy's `tower` topic; it keeps 48h. Ungated
+alerts hours="24":
+    curl -fsS "http://tower:8095/tower/json?poll=1&since={{ hours }}h" \
+        | jq -r '"\(.time | strflocaltime("%a %H:%M"))  \(.title // "-")\n    \(.message | gsub("\n"; "\n    "))"'
+
 # Reconcile the box now, rather than waiting for the 3am run. Ungated
 reconcile:
     bash scripts/komodo.sh reconcile

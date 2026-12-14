@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://schemas.recyclarr.dev/v8/config-schema.json
+# yaml-language-server: $schema=https://schemas.recyclarr.dev/v9/config-schema.json
 #
 # Ticket 46. THIS FILE IS THE OWNERSHIP BOUNDARY -- recyclarr writes only what
 # is listed here, and reverts a UI edit to any of it on the next sync, silently.
