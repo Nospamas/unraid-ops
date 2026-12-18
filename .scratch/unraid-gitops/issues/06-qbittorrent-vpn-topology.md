@@ -214,7 +214,8 @@ current a retired pin makes gluetun refuse an unknown hostname at startup
 instead of silently dialling a corpse.
 
 Exit IPs, since trackers bind to them: `94.140.8.185` (us8240, dead) →
-`157.97.134.176` (us9983, transitional) → **`187.15.91.66`** (us13886). The
+`157.97.134.176` (us9983, transitional) → `187.15.91.66` (us13886, later
+`187.15.91.63`) → **`187.15.92.119`** (us13830). The
 entry IP in the logs is never the exit IP — `us13886` dials `187.15.91.11` and
 exits `187.15.91.66`, close enough to authorise the wrong one.
 
@@ -311,3 +312,14 @@ opening for a problem the interface binding already solves.
 Still open: `reannounce_when_address_changed` is `false`, so after a tunnel flap
 the trackers are never told the address moved. Worth flipping given they are
 IP-sensitive; another appdata setting.
+
+## us13886 retired, 2026-12-18
+
+Dead from 02:34; `vpn-tunnel` and `vpn-exit-ip` alerted at 02:36. The host went
+unreachable and dropped out of the live P2P list. DNS still resolved, and
+gluetun kept the entry in `servers.json`, so it did **not** refuse the pin at
+startup. The updater only runs while the tunnel is up, so a server that dies
+between ticks stays in the list. The fail-loudly property above covers a
+redeploy after the next successful tick, not the outage itself. The alerts
+caught it. Repinned onto `us13830.nordvpn.com` (187.15.92.112, provisioned
+2026-08-18). Restored at 12:28.
