@@ -22,7 +22,7 @@ services:
       SERVER_CITIES: Seattle
       # One server, by hand: the trackers bind to the exit IP, and a
       # replacement must be P2P and in gluetun's list (ticket 06).
-      SERVER_HOSTNAMES: us13886.nordvpn.com
+      SERVER_HOSTNAMES: us13830.nordvpn.com
       # Keeps servers.json current so a retired pin fails loudly at startup
       # instead of dialling a dead endpoint in silence (ticket 06).
       UPDATER_PERIOD: 24h

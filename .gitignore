@@ -5,4 +5,7 @@ secrets.env
 # The age private key. Repo root, found by SOPS_AGE_KEY_FILE in .mise.toml.
 age.key
 
+# Komodo's database encryption key, held here only on its way to KeePassXC.
+encryption.key
+
 .claude/

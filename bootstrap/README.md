@@ -151,7 +151,13 @@ Clone the repo, restore `age.key` from KeePassXC, then `just bootstrap --apply`
 — it fetches the sops binary, places everything, and runs the sync. Appdata under `/mnt/user/appdata/komodo` carries the Core/Periphery
 keypair, and `/mnt/cache/appdata/komodo/postgres` carries the database — the
 same files, reached without shfs. A restore of appdata plus this file is the
-whole of it. Everything Komodo manages comes back from the repo through
+whole of it.
+
+Since v2.4, Core encrypts values in its database with `keys/encryption.key`,
+so the database backups under `backups/` are unreadable without that file.
+Keep a copy in KeePassXC beside `age.key`. Downgrading below 2.4 needs the
+pre-upgrade database backup *and* new keypairs, because a 2.4 Periphery
+rewrites `periphery.key` in a format older releases cannot read. Everything Komodo manages comes back from the repo through
 ResourceSync — which step 8 is what puts back.
 
 ## The host settings Komodo cannot reach
