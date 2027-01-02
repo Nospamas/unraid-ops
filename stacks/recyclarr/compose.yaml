@@ -15,7 +15,7 @@ services:
       recoverable by running it again, and no worse than the un-synced state
       the box was in before this Stack existed [46]. unpackerr does not inherit
       this; its failure stalls imports [48].
-    image: ghcr.io/recyclarr/recyclarr:9.3.0@sha256:a6fc5ce8b9597e05d525520812dfc9fad6e589929fc63de714ed3336894601eb
+    image: ghcr.io/recyclarr/recyclarr:9.4.0@sha256:0e9c10b044b092ec5e00bd0fc6b0a31e7b9db6c3d107865cb11cd4564d9a8b6d
     restart: unless-stopped
     # Not a linuxserver image; see the note in stacks/ntfy/compose.yaml.
     user: "${PUID}:${PGID}"
